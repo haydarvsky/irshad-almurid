@@ -135,6 +135,54 @@ a.ref:hover{border-color:var(--accent);color:var(--accent)}
 .pn a.nx{text-align:left}
 .appendix{margin-top:26px;border-top:2px solid var(--line);padding-top:10px}
 
+
+/* خطة الدروس والخلاصة وورقة الطالب */
+.lt{font-size:22px;font-weight:700;color:var(--ink-2);margin-top:2px}
+.lacts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 22px 8px;margin:0 0 18px;box-shadow:var(--shadow)}
+.box h3{margin:0 0 4px;font-size:23px;color:var(--accent)}
+.box ol,.hwp ol{list-style-type:arabic-indic}
+.box ol{margin:0 0 8px;padding-inline-start:26px}
+.box li{margin:2px 0}
+.box.hw{border-inline-start:4px solid var(--gold)}
+.lesson-chips{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 18px}
+.lesson-chips a{font-size:16px;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:1px 12px;color:var(--ink-2)}
+.lesson-chips a:hover{border-color:var(--gold);color:var(--accent)}
+.lesson-chips span{font-size:16px;color:var(--ink-3)}
+details.sum{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 18px;box-shadow:var(--shadow)}
+details.sum summary{cursor:pointer;padding:10px 18px;font-weight:700;color:var(--accent);font-size:20px}
+details.sum summary small{color:var(--ink-3);font-weight:400}
+details.sum .tscroll{padding:0 12px}
+table.st{box-shadow:none;font-size:18px}
+table.st td:first-child{white-space:nowrap}
+table.st td a{color:var(--accent);text-decoration:none;font-weight:700}
+.rds{display:flex;flex-wrap:wrap;gap:4px}
+.rd{background:var(--surface-2);border-radius:7px;padding:0 8px;font-size:16px;white-space:nowrap}
+.note{color:var(--ink-3);font-size:15px;padding:6px 18px 10px;margin:0}
+body.sheet header.top,body.sheet aside.toc,body.sheet .prog-top{display:none}
+body.sheet .wrap{display:block}
+body.sheet main{padding:20px 10px 60px}
+body.sheet{background:#e9e4d9}
+.sheetpage{--bg:#fff;--surface:#fff;--surface-2:#f4f1ea;--ink:#161a17;--ink-2:#3d443e;--ink-3:#6f756f;--line:#cfc8b8;--verse-bg:transparent;--accent:#0F4C3A;
+  width:186mm;max-width:100%;margin:0 auto;background:#fff;color:var(--ink);padding:10mm 8mm;box-shadow:0 4px 30px rgba(0,0,0,.18);border-radius:6px;font-size:18px;line-height:1.8}
+.sbar{display:flex;justify-content:space-between;align-items:center;margin:-4mm 0 6mm;gap:10px}
+.sbar a{color:var(--accent);text-decoration:none}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F4C3A;padding-bottom:4px;gap:10px}
+.sh b{font-family:Poster,Sakkal;font-weight:900;font-size:26px;color:#0F4C3A}
+.sh .st2{font-weight:700;font-size:19px}
+.fields{display:flex;justify-content:space-between;gap:10px;margin:8px 0 10px;color:var(--ink-2);font-size:17px}
+.sv{padding:0!important;border:0!important}
+.sv .bayt{padding:4px 0 0;break-after:avoid;page-break-after:avoid;break-inside:avoid}
+.sv .bayt+.bayt,.sv .wl+.bayt{border-top:0}
+.sv .bayt .n{background:#0F4C3A;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wl{margin:0 54px 6px 0;font-size:16px;color:var(--ink-2);break-inside:avoid}
+.wl div{display:flex;gap:6px;align-items:flex-end;height:25px}
+.wl i{flex:1;border-bottom:1.5px dotted #9a9384;height:1px}
+.wl b{white-space:nowrap}
+.hwp{border:1.5px solid #C2780A;border-radius:10px;padding:4px 16px 0;margin:0 0 8px;font-size:16px;break-inside:avoid}
+.hwp ol{margin:2px 0 6px;padding-inline-start:24px}
+.sfoot{display:flex;justify-content:space-between;color:var(--ink-3);font-size:13px;margin-top:8px;border-top:1px solid var(--line);padding-top:4px}
+
 /* القراء */
 table.q{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:19px}
 table.q th,table.q td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:right;vertical-align:top}
@@ -184,7 +232,8 @@ table.q th{background:var(--green);color:var(--cream);font-weight:700}
   .verses{padding:10px 12px}.sharh{padding:12px 14px 4px}.uact{padding:4px 14px 12px}
   .pn{grid-template-columns:1fr}
 }
-@media print{header.top,aside.toc,.uact,.pn,.prog-top{display:none}.wrap{display:block}.unit{break-inside:avoid;box-shadow:none}}
+@page{size:A4;margin:12mm}
+@media print{body.sheet{background:#fff}body.sheet main{padding:0}.noprint{display:none!important}.sheetpage{box-shadow:none;width:auto;padding:0;margin:0;border-radius:0}details.sum{display:none}header.top,aside.toc,.uact,.pn,.prog-top{display:none}.wrap{display:block}.unit{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -262,9 +311,107 @@ function block(b){
   return `<p>${fmt(b.text,b.refs)}</p>`;
 }
 
+
+/* ── استخراج القرّاء والكلمات من الشرح (للخلاصة والحصص) ── */
+const nz=s=>s.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا');
+const RNAMES=[['نافع'],['قالون'],['ورش'],['ابن كثير'],['البزي'],['قنبل'],['أبو عمرو','أبي عمرو','أبا عمرو'],['الدوري'],['السوسي'],['ابن عامر'],['هشام'],['ابن ذكوان'],['عاصم'],['شعبة'],['حفص'],['حمزة'],['خلاد'],['الكسائي'],['أبو الحارث','أبي الحارث'],['الكوفيون','الكوفيين'],['الباقون','الباقين']];
+const RRE=RNAMES.map(v=>{const alts=v.map(nz).flatMap(x=>x.startsWith('ال')?[x,x.slice(1)]:[x]);
+  return [v[0],new RegExp('(?:^|[^ء-ي])[وفبل]?(?:'+alts.join('|')+')(?![ء-ي])')]});
+const unitText=u=>(u[u.length-1].sharh||[]).map(x=>x.text||'').join(' ');
+const readersIn=t=>{const z=nz(t);return RRE.filter(([n,re])=>re.test(z)).map(([n])=>n)};
+function kwIn(t){const o=[];
+  t.replace(/﴿([^﴾]{1,60})﴾/g,(m,i)=>{if(i.trim().split(/\s+/).length<=4)o.push('﴿'+i.trim()+'﴾')});
+  t.replace(/\(([^()]{1,40})\)/g,(m,i)=>{if(i.trim().split(/\s+/).length<=4&&!/\d/.test(i))o.push('('+i.trim()+')')});
+  return [...new Set(o)]}
+function babSum(b){
+  const rows=b.units.map(u=>{const t=unitText(u);return {u,k:kwIn(t).slice(0,8),r:readersIn(t)}}).filter(x=>x.k.length||x.r.length);
+  if(!rows.length)return '';
+  return `<details class="sum"><summary>خلاصة الباب: الكلمات المختلَف فيها والقرّاء المذكورون <small>(${ar(rows.length)} ${rows.length>10||rows.length<3?'موضعاً':'مواضع'})</small></summary>
+  <div class="tscroll"><table class="q st"><thead><tr><th>البيت</th><th>الكلمات</th><th>القرّاء</th></tr></thead><tbody>${rows.map(x=>`<tr><td><a href="#/bab/${b.id}/v${x.u[0].n}">${ar(x.u[0].n)}${x.u.length>1?'–'+ar(x.u[x.u.length-1].n):''}</a></td><td>${x.k.map(k=>`<span class="kw">${esc(k)}</span>`).join('، ')||'—'}</td><td><div class="rds">${x.r.map(r=>`<span class="rd">${r}</span>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>
+  <p class="note">مستخرجة آلياً من الشرح للمراجعة السريعة، والحكم التفصيلي في شرح كل بيت.</p></details>`;
+}
+
+/* ── خطة الدروس: حصص بنحو ٩ أبيات، لا يُفصل فيها بيت عن شرحه، والأبواب القصيرة المتجاورة تُضم ── */
+const LESSONS=[];
+(()=>{let cur=null;
+  const open=(b,merge)=>{cur={i:LESSONS.length+1,units:[],vs:[],babs:[],sec:b.section,merge};LESSONS.push(cur)};
+  const add=u=>{cur.units.push(u);cur.vs.push(...u)};
+  BABS.forEach(b=>{
+    if(b.count<=5){
+      if(!(cur&&cur.merge&&cur.sec===b.section&&cur.vs.length+b.count<=12))open(b,true);
+      cur.babs.push(b);b.units.forEach(add);return;
+    }
+    const k=Math.max(1,Math.round(b.count/9)),tgt=b.count/k;let made=1;
+    open(b,false);cur.babs.push(b);
+    b.units.forEach(u=>{if(cur.vs.length>=tgt*.85&&made<k){open(b,false);cur.babs.push(b);made++}add(u)});
+  });
+  LESSONS.forEach(l=>{l.a=l.vs[0].n;l.z=l.vs[l.vs.length-1].n});
+  BABS.forEach(b=>{b.lessons=LESSONS.filter(l=>l.babs.includes(b));if(b.lessons.length>1)b.lessons.forEach((l,j)=>{if(l.babs.length===1)l.part=[j+1,b.lessons.length]})});
+})();
+const lTitle=l=>l.babs.map(b=>b.title).join('، ')+(l.part?` (${ar(l.part[0])} من ${ar(l.part[1])})`:'');
+const nAbyat=n=>`${ar(n)} ${n>10||n<3?'بيتاً':'أبيات'}`;
+const lDone=l=>l.vs.filter(v=>S.done[v.n]).length;
+const rumuz=l=>l.sec==='الأصول'||l.sec==='الفرش';
+function lInfo(l){
+  const kws=kwIn(l.units.map(unitText).join(' '));const cnt={};
+  let best=l.units[0],bm=-1;
+  l.units.forEach(u=>{const rs=readersIn(unitText(u));rs.forEach(r=>{if(r!=='الباقون')cnt[r]=(cnt[r]||0)+1});if(rs.length>bm){bm=rs.length;best=u}});
+  const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4);
+  const kb=kwIn(unitText(best)).find(k=>k[0]==='(')||kwIn(unitText(best))[0]||kws[0];
+  const names=l.babs.map(b=>b.title).join('، ');
+  const G=[`أن يحفظ الطالب الأبيات ${ar(l.a)}–${ar(l.z)} ويقرأها قراءةً مضبوطة.`];
+  if(l.sec==='الأصول'){G.push(`أن يبيّن ما تقرّره الأبيات من أحكام ${names}، ومن يأخذ بها من القرّاء.`);G.push('أن يفكّ رموز القرّاء في الأبيات ويعيّن صاحب كل رمز.')}
+  else if(l.sec==='الفرش'){G.push(`أن يذكر الكلمات المختلَف فيها من ${names}${kws.length?'، مثل: '+kws.filter(k=>k[0]==='(').slice(0,3).join('، '):''}، ومن قرأ بكل وجه.`.replace('، مثل: ،','،'));G.push('أن يفكّ رموز القرّاء في الأبيات ويعيّن صاحب كل رمز.')}
+  else{G.push('أن يشرح معاني الأبيات كما بيّنها الضباع.');if(l.sec==='المقدمة'&&l.z>=23&&l.a<=56)G.push('أن يعرف القرّاء السبعة ورواتهم ورموزهم (صفحة القراء والرموز).')}
+  if(rumuz(l)&&top.length>=2)G.push(`أن يميّز مذاهب أكثر القرّاء ذكراً فيها: ${top.join('، ')}.`);
+  const W=[`احفظ الأبيات ${ar(l.a)}–${ar(l.z)}، وسمّعها في الحصة القادمة.`];
+  if(rumuz(l)){W.push(`في ورقة الطالب: فكّ رموز البيت ${ar(best[0].n)} واكتب حكمه.`);if(kb)W.push(`اكتب من قرأ ${kb} وبأيّ وجه، من شرح البيت ${ar(best[0].n)}.`)}
+  else W.push(`في ورقة الطالب: اكتب معنى البيت ${ar(best[0].n)} بأسلوبك.`);
+  if(l.i>1){const p=LESSONS[l.i-2];W.push(`راجع أبيات الحصة السابقة (${ar(p.a)}–${ar(p.z)}).`)}
+  return {G,W};
+}
+const baytH=v=>`<div class="bayt" id="v${v.n}"><span class="n">${ar(v.n)}</span><div class="vb"><span class="h s" data-t="${esc(v.sadr)}">${esc(v.sadr)}</span><span class="h a" data-t="${esc(v.ajz)}">${esc(v.ajz)}</span></div></div>`;
+
+function plan(){
+  let h=`<div class="page"><div class="crumb"><a href="#/">الرئيسية</a></div>
+  <div class="babh"><h1>خطة الدروس</h1><div class="meta"><span>${ar(LESSONS.length)} حصة</span><span>نحو ٩ أبيات للحصة</span></div></div>
+  <p class="secdesc">قُسّم المتن حصصاً لا يُفصل فيها بيت عن شرحه، وضُمّت الأبواب القصيرة المتجاورة. لكل حصة أهدافها وواجبها وورقة للطالب تُطبع.</p>`;
+  SECS.forEach(([s])=>{const ls=LESSONS.filter(l=>l.sec===s);if(!ls.length)return;
+    h+=`<h2 class="sec">${s}</h2><p class="secdesc">الحصص ${ar(ls[0].i)}–${ar(ls[ls.length-1].i)}</p><div class="cards">`;
+    ls.forEach(l=>{const p=Math.round(lDone(l)/l.vs.length*100);
+      h+=`<a class="card" href="#/lesson/${l.i}" style="--p:${p}"><div class="ct">الحصة ${ar(l.i)}</div><div class="cm">${esc(lTitle(l))} · الأبيات ${ar(l.a)}–${ar(l.z)}</div><div class="bar"><i></i></div></a>`});
+    h+=`</div>`});
+  return h+foot()+`</div>`;
+}
+function lesson(i){
+  const l=LESSONS[i-1];if(!l)return plan();
+  const {G,W}=lInfo(l),pv=LESSONS[i-2],nx=LESSONS[i];
+  return `<div class="page"><div class="crumb"><a href="#/">الرئيسية</a> / <a href="#/plan">خطة الدروس</a> / <span>${l.sec}</span></div>
+  <div class="babh"><h1>الحصة ${ar(i)}</h1><div class="lt">${esc(lTitle(l))}</div>
+  <div class="meta"><span>الأبيات ${ar(l.a)}–${ar(l.z)}</span><span>${nAbyat(l.vs.length)}</span><span>${ar(lDone(l))} / ${ar(l.vs.length)}</span></div></div>
+  <div class="lacts"><a class="btn gold" href="#/bab/${l.babs[0].id}/v${l.a}">ابدأ الشرح ←</a><a class="btn line" href="#/sheet/${i}">ورقة الطالب للطباعة</a></div>
+  <section class="box"><h3>أهداف الحصة</h3><ol>${G.map(g=>`<li>${esc(g)}</li>`).join('')}</ol></section>
+  <article class="unit"><div class="verses">${l.vs.map(baytH).join('')}</div></article>
+  <section class="box hw"><h3>الواجب</h3><ol>${W.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></section>
+  <nav class="pn">${pv?`<a href="#/lesson/${pv.i}"><small>→ الحصة السابقة</small>الحصة ${ar(pv.i)}: ${esc(lTitle(pv))}</a>`:'<span></span>'}${nx?`<a class="nx" href="#/lesson/${nx.i}"><small>الحصة التالية ←</small>الحصة ${ar(nx.i)}: ${esc(lTitle(nx))}</a>`:''}</nav>`+foot()+`</div>`;
+}
+function sheet(i){
+  const l=LESSONS[i-1];if(!l)return plan();
+  const {W}=lInfo(l),r=rumuz(l);
+  const lines=`<div class="wl"><div><b>${r?'الرموز وأصحابها':'المفردات'}:</b><i></i></div><div><b>${r?'الحكم':'المعنى'}:</b><i></i></div></div>`;
+  return `<div class="sheetpage">
+  <div class="sbar noprint"><a href="#/lesson/${i}">→ العودة إلى الحصة</a><button class="btn gold" id="printBtn">اطبع الورقة</button></div>
+  <div class="sh"><b>إرشاد المريد</b><span class="st2">ورقة الطالب — الحصة ${ar(i)}: ${esc(lTitle(l))}</span></div>
+  <div class="fields"><span>الاسم: ..........................................</span><span>الصف: ..............</span><span>التاريخ: ..............</span></div>
+  <div class="hwp"><b>الواجب</b><ol>${W.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></div>
+  <div class="verses sv">${l.vs.map(v=>baytH(v)+lines).join('')}</div>
+  <div class="sfoot"><span>حيدر المعاتيق — أبو إيليا · @haydar.almaateeq</span><span>الأبيات ${ar(l.a)}–${ar(l.z)}</span></div>
+  </div>`;
+}
+
 /* ── الفهرس الجانبي ── */
 function renderToc(activeId){
-  let h=`<a href="#/" class="home-l">⌂ الرئيسية</a><a href="#/qurra">❖ القراء والرموز</a>`;
+  let h=`<a href="#/" class="home-l">⌂ الرئيسية</a><a href="#/plan" class="${activeId==='plan'?'on':''}">▤ خطة الدروس</a><a href="#/qurra">❖ القراء والرموز</a>`;
   SECS.forEach(([s])=>{
     h+=`<h4>${s}</h4>`;
     BABS.filter(b=>b.section===s).forEach(b=>{
@@ -288,6 +435,7 @@ function home(){
       <p>شرح العلامة علي محمد الضباع شيخ عموم المقارئ المصرية على «حرز الأماني ووجه التهاني» للإمام الشاطبي، مرتّباً باباً باباً: البيت ثم شرحه.</p>
       <div class="acts">
         ${last?`<a class="btn gold" href="#/bab/${last.id}/v${S.last.n}">تابع: ${esc(last.title)} ←</a>`:`<a class="btn gold" href="#/bab/1">ابدأ من المقدمة ←</a>`}
+        <a class="btn ghost" href="#/plan">خطة الدروس</a>
         <a class="btn ghost" href="#/qurra">القراء والرموز</a>
       </div>
     </div>
@@ -317,7 +465,9 @@ function bab(id){
   let h=`<div class="page"><div class="crumb"><a href="#/">الرئيسية</a> / <span>${b.section}</span></div>
   <div class="babh"><h1>${esc(b.title_vocalized||b.title)}</h1>
   <div class="meta"><span>الأبيات ${ar(b.abyat[0])}–${ar(b.abyat[1])}</span><span>${ar(b.count)} ${b.count>10||b.count<3?'بيتاً':'أبيات'}</span><span>الصفحات ${ar(b.pages[0])}–${ar(b.pages[1])}</span><span id="babp">${ar(babDone(b))} / ${ar(b.count)}</span></div></div>`;
+  h+=`<div class="lesson-chips"><span>حصص الباب:</span>${b.lessons.map(l=>`<a href="#/lesson/${l.i}">الحصة ${ar(l.i)} · ${ar(l.a)}–${ar(l.z)}</a>`).join('')}</div>`;
   if(b.intro&&b.intro.length) h+=`<div class="intro">${b.intro.map(block).join('')}</div>`;
+  h+=babSum(b);
   b.units.forEach((u,k)=>{
     const done=u.every(v=>S.done[v.n]);
     const last=u[u.length-1];
@@ -349,9 +499,13 @@ function qurra(){
 
 /* ── التوجيه ── */
 function route(){
-  const m=location.hash.match(/^#\/(bab|qurra)?\/?(\d+)?\/?(?:v(\d+))?/)||[];
+  const m=location.hash.match(/^#\/(bab|qurra|plan|lesson|sheet)?\/?(\d+)?\/?(?:v(\d+))?/)||[];
   const main=$('#main');
   document.body.classList.remove('drawer');
+  document.body.classList.toggle('sheet',m[1]==='sheet');
+  if(m[1]==='plan'){main.innerHTML=plan();renderToc('plan');document.title='خطة الدروس — إرشاد المريد';window.scrollTo(0,0);onScroll();return}
+  if(m[1]==='lesson'&&LESSONS[m[2]-1]){main.innerHTML=lesson(+m[2]);renderToc('plan');document.title='الحصة '+ar(m[2])+' — إرشاد المريد';window.scrollTo(0,0);kashLayout();onScroll();return}
+  if(m[1]==='sheet'&&LESSONS[m[2]-1]){main.innerHTML=sheet(+m[2]);document.title='ورقة الطالب — الحصة '+ar(m[2]);window.scrollTo(0,0);kashLayout();$('#printBtn').onclick=()=>print();return}
   if(m[1]==='bab'&&babById(m[2])){
     const b=babById(m[2]);
     main.innerHTML=bab(b.id); renderToc(b.id); kashLayout();
